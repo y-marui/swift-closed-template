@@ -127,12 +127,7 @@ make bootstrap
 | `make clean` | ビルド成果物を削除（`build/`、`.build/`） |
 
 `make build` は xcodegen でプロジェクトを生成し、macOS アプリを `build/` へビルドします。
-デフォルトは環境変数で上書き可能です：
-
-```bash
-DESTINATION="platform=macOS,arch=arm64" make build
-SCHEME=MyApp make build
-```
+デフォルトは環境変数で上書きできます（例: `DESTINATION="platform=macOS,arch=arm64" make build`、`SCHEME=MyApp make build`）。
 
 ## Project Structure
 
@@ -178,64 +173,17 @@ Xcode プロジェクトは xcodegen が `project.yml` から生成する。手�
 
 ### Adding a New Feature
 
-```bash
-FEATURE=MyFeature
-mkdir -p Packages/Core/Sources/Core/Features/$FEATURE
-cp templates/feature/View.swift.template      Packages/Core/Sources/Core/Features/$FEATURE/${FEATURE}View.swift
-cp templates/feature/ViewModel.swift.template Packages/Core/Sources/Core/Features/$FEATURE/${FEATURE}ViewModel.swift
-cp templates/feature/UseCase.swift.template   Packages/Core/Sources/Core/Features/$FEATURE/${FEATURE}UseCase.swift
-```
+`templates/feature/` のテンプレートを `Packages/Core/Sources/Core/Features/<FeatureName>/` にコピーし、`{{FeatureName}}` を置換する。手順は [`DEVELOPING.md`](DEVELOPING.md) の「Feature Addition Workflow」を参照。
 
-`{{FeatureName}}` を実際のフィーチャー名に置換してください。
+### Release Flow and Hotfix
 
-### Release Flow
-
-```
-feature/xxx → main → タグ付け
-```
-
-1. `feature/xxx` ブランチで開発
-2. `main` へ PR を出す（CI が通ることを確認）
-3. `main` マージ後にタグを打つ
-
-```bash
-git tag -a v1.0.0 -m "Release v1.0.0"
-git push origin v1.0.0
-```
-
-### Hotfix
-
-```bash
-git checkout main
-git checkout -b hotfix/issue-description
-# 修正・テスト
-make test
-git checkout main && git merge hotfix/issue-description
-git tag -a v1.0.1 -m "Hotfix v1.0.1"
-git push origin main v1.0.1
-```
+`feature/xxx` → `main`（PR・CI 確認）→ タグ付け。ホットフィックスは `hotfix/xxx` を `main` から切る。手順とコマンドは [`docs/release-and-deploy.md`](docs/release-and-deploy.md) を参照。
 
 ### CI Failures
 
-**Lint エラーの場合:**
-```bash
-make lint     # エラー内容を確認
-make format   # 自動修正できるものを修正
-make lint     # 再確認
-```
-
-**テスト失敗の場合:**
-```bash
-make test                              # ローカルで再現確認
-swift test --filter TestClassName      # 特定テストのみ実行
-```
-
-**パッケージ解決エラーの場合:**
-```bash
-make clean
-swift package resolve --package-path Packages/Core
-make test
-```
+- Lint エラー: `make lint` で確認し、`make format` で自動修正して `make lint` で再確認する
+- テスト失敗: `make test` で再現し、`swift test --filter TestClassName` で絞り込む
+- パッケージ解決エラー: `make clean` のあと `swift package resolve --package-path Packages/Core`、`make test`
 
 ## AI-Assisted Development
 

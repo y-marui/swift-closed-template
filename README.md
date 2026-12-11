@@ -127,12 +127,7 @@ make bootstrap
 | `make clean` | Clean build artifacts (`build/`, `.build/`) |
 
 `make build` generates the project with xcodegen and builds the macOS app into `build/`.
-Override defaults as needed:
-
-```bash
-DESTINATION="platform=macOS,arch=arm64" make build
-SCHEME=MyApp make build
-```
+Defaults can be overridden with environment variables (e.g. `DESTINATION="platform=macOS,arch=arm64" make build`, `SCHEME=MyApp make build`).
 
 ## Project Structure
 
@@ -178,64 +173,17 @@ The Xcode project is generated from `project.yml` with xcodegen; do not create i
 
 ### Adding a New Feature
 
-```bash
-FEATURE=MyFeature
-mkdir -p Packages/Core/Sources/Core/Features/$FEATURE
-cp templates/feature/View.swift.template     Packages/Core/Sources/Core/Features/$FEATURE/${FEATURE}View.swift
-cp templates/feature/ViewModel.swift.template Packages/Core/Sources/Core/Features/$FEATURE/${FEATURE}ViewModel.swift
-cp templates/feature/UseCase.swift.template  Packages/Core/Sources/Core/Features/$FEATURE/${FEATURE}UseCase.swift
-```
+Copy the templates in `templates/feature/` to `Packages/Core/Sources/Core/Features/<FeatureName>/` and replace `{{FeatureName}}`. See "Feature Addition Workflow" in [`DEVELOPING.md`](DEVELOPING.md) (Japanese).
 
-Replace `{{FeatureName}}` with your actual feature name.
+### Release Flow and Hotfix
 
-### Release Flow
-
-```
-feature/xxx → main → tag
-```
-
-1. Develop on a `feature/xxx` branch
-2. Open a PR to `main` (ensure CI passes)
-3. Tag after merging to `main`
-
-```bash
-git tag -a v1.0.0 -m "Release v1.0.0"
-git push origin v1.0.0
-```
-
-### Hotfix
-
-```bash
-git checkout main
-git checkout -b hotfix/issue-description
-# fix and test
-make test
-git checkout main && git merge hotfix/issue-description
-git tag -a v1.0.1 -m "Hotfix v1.0.1"
-git push origin main v1.0.1
-```
+`feature/xxx` → `main` (PR, CI check) → tag. Hotfixes branch from `main` as `hotfix/xxx`. See [`docs/release-and-deploy.md`](docs/release-and-deploy.md) (Japanese) for the steps and commands.
 
 ### CI Failures
 
-**Lint errors:**
-```bash
-make lint     # check errors
-make format   # auto-fix formatting
-make lint     # re-verify
-```
-
-**Test failures:**
-```bash
-make test                              # reproduce locally
-swift test --filter TestClassName      # run a specific test
-```
-
-**Package resolution errors:**
-```bash
-make clean
-swift package resolve --package-path Packages/Core
-make test
-```
+- Lint errors: run `make lint`, auto-fix with `make format`, then re-run `make lint`
+- Test failures: reproduce with `make test`, narrow down with `swift test --filter TestClassName`
+- Package resolution errors: `make clean`, then `swift package resolve --package-path Packages/Core` and `make test`
 
 ## AI-Assisted Development
 

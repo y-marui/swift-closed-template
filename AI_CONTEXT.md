@@ -42,6 +42,8 @@ AIはタスク開始時に以下の順で参照してください：
 - **[docs/implementation-guide.md](docs/implementation-guide.md)** — 依存追加の方針・命名規則・機能追加の手順・ビルドコマンド・言語設定・収益化の概要（依存やファイルの追加前、機能追加時）
 - **[docs/development-rules.md](docs/development-rules.md)** — 初期セットアップ・テスト・Git 運用（`main` 直接コミット禁止）・AI 協業の規則（作業開始時、コミット・PR の前）
 - **[docs/applied-charter-principles.md](docs/applied-charter-principles.md)** — 憲章の適用項・開発原則・UI・ローカライズ・言語方針・収益化・セキュリティの詳細（該当する実装や判断の前）
+- **[docs/xcode-project-setup.md](docs/xcode-project-setup.md)** — Xcode プロジェクトの作成・Bundle ID・プライバシーマニフェスト・ExampleFeature 削除の手順（新しいアプリを始めるとき）
+- **[docs/release-and-deploy.md](docs/release-and-deploy.md)** — ブランチ戦略・リリース・ホットフィックス・共通パッケージ更新・デプロイ先フォルダ（リリースやデプロイの前）
 
 ---
 
