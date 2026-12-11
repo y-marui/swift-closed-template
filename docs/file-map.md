@@ -30,6 +30,17 @@ description: "ファイルレベルの依存関係の記録形式と、エント
 
 ---
 
+## AI Context Documents
+
+| ファイル | 役割 |
+|---|---|
+| `AI_CONTEXT.md` | AI が従う規則の入口（参照順序・プロジェクト概要・アーキテクチャ規則・禁止事項・変更に承認が要る項目） |
+| `docs/implementation-guide.md` | 依存追加の方針・命名規則・機能追加の手順・ビルドコマンド・言語設定・収益化の概要 |
+| `docs/development-rules.md` | 初期セットアップ・テスト・ドキュメント同期・Git 運用・AI 協業の規則 |
+| `docs/applied-charter-principles.md` | 憲章の適用項・開発原則・UI・ローカライズ・言語方針・収益化・セキュリティの詳細 |
+
+---
+
 ## Dependency Map
 
 > ここにプロジェクト固有のファイルマップを記録してください。
