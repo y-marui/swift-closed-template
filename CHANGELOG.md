@@ -11,6 +11,7 @@
 - Markdown 見出し言語チェック（`scripts/check-markdown-heading-language.sh`）を pre-commit に追加し、全ドキュメントの見出しを英語に統一（#24）
 - Codex 用 `AGENTS.md` を追加（#24）
 ### Changed
+- doc-lint のサイズ超過を解消した。`DEVELOPING.md` のリリース・デプロイ・共通パッケージ更新を `docs/release-and-deploy.md` に、Xcode プロジェクト作成・サンプル削除を `docs/xcode-project-setup.md` に、`examples/FeatureExample/README.md` の Step 5 以降を `PRESENTATION_AND_WIRING.md` に分けた。`README.md`・`README-jp.md` の Runbook は詳細へのリンクに置き換えた（#76）
 - `AI_CONTEXT.md` を doc-lint のサイズ基準（200 行・3,000 トークン）に収めるため、詳細を `docs/implementation-guide.md`・`docs/development-rules.md`・`docs/applied-charter-principles.md` に分けた（内容は変えず移動）。`AI_CONTEXT.md` の参照順序、`docs/file-map.md`、README の Documentation に追加した（#76）
 - `templates/feature/View.swift.template` と `examples/FeatureExample/README.md` の `String(localized:)` を `Text(_, bundle: .module)` に置き換え、アプリ内の言語設定が新機能の画面にも反映されるようにした。テンプレートのキーはカタログの `common.error.title`・`common.retry` に揃えた。`Resources/Localization/README.md` の文言の書き方も同様に更新した（#41）
 - macOS と iOS の Bundle ID を同一にする規約に変更した（Universal Purchase で購入権限を共有するため）。`DEVELOPING.md` の「Bundle ID When Combining macOS + iOS + Widget」、`AI_CONTEXT.md`、`project.yml` のコメントアウト部を更新し、Widget の `[sdk=iphone*]` 上書きを廃止した（y-marui/swift-leaf-mark#20）

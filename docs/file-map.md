@@ -38,6 +38,8 @@ description: "ファイルレベルの依存関係の記録形式と、エント
 | `docs/implementation-guide.md` | 依存追加の方針・命名規則・機能追加の手順・ビルドコマンド・言語設定・収益化の概要 |
 | `docs/development-rules.md` | 初期セットアップ・テスト・ドキュメント同期・Git 運用・AI 協業の規則 |
 | `docs/applied-charter-principles.md` | 憲章の適用項・開発原則・UI・ローカライズ・言語方針・収益化・セキュリティの詳細 |
+| `docs/xcode-project-setup.md` | Xcode プロジェクトの作成・Bundle ID・プライバシーマニフェスト・ExampleFeature 削除の手順 |
+| `docs/release-and-deploy.md` | ブランチ戦略・リリース・ホットフィックス・共通パッケージ更新・デプロイ先フォルダ |
 
 ---
 
