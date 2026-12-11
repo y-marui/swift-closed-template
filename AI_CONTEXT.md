@@ -109,7 +109,6 @@ App/
 
 ---
 
-
 ## Architecture Rules (Strictly Enforced)
 
 - **Feature → Domain**: ✅ Allowed
@@ -160,20 +159,6 @@ App/
 | `// swiftlint:disable` / `nonisolated(unsafe)` 等の抑制コメント（プロジェクトコード内） | 違反を根本修正する（ファイル分割・メソッド分割・struct 導入等） |
 
 ---
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 ## When You Are Unsure
 
