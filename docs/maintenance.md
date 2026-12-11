@@ -1,3 +1,7 @@
+---
+description: "ローカル LLM に docs/architecture.md と docs/file-map.md の更新案を作らせるためのプロンプト集。ローカル LLM は読み取り専用で使い、主担当 AI が実ファイルと照合して確認済みの案だけを保存する。docs の更新案を作らせるときに読む"
+---
+
 # Docs Maintenance
 
 ローカル LLM で `docs/` ファイルの更新案を作るためのプロンプト集。
