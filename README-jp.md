@@ -153,7 +153,6 @@ scripts/                # シェルスクリプト
 - [アーキテクチャ](docs/architecture.md)
 - [仕様](docs/specification.md)
 - [UI 設計](docs/ui-design.md)
-- [ファイルマップ](docs/file-map.md)
 - [実装ガイド](docs/implementation-guide.md)
 - [開発規則](docs/development-rules.md)
 - [憲章の適用項](docs/applied-charter-principles.md)

@@ -153,7 +153,6 @@ scripts/                # Shell scripts
 - [Architecture](docs/architecture.md)
 - [Specification](docs/specification.md)
 - [UI Design](docs/ui-design.md)
-- [File Map](docs/file-map.md)
 - [Implementation Guide](docs/implementation-guide.md)
 - [Development Rules](docs/development-rules.md)
 - [Applied Charter Principles](docs/applied-charter-principles.md)

@@ -36,7 +36,6 @@ AIはタスク開始時に以下の順で参照してください：
 
 - **[CONTRIBUTING.md](CONTRIBUTING.md)** — PR・Issue ルール・コードレビューチェックリスト
 - **[docs/architecture.md](docs/architecture.md)** — モジュール・コンポーネント構造・アーキテクチャ変更履歴
-- **[docs/file-map.md](docs/file-map.md)** — ファイルレベルの依存関係（情報が足りない・古い場合は適宜探索し、追記・更新する）
 - **[docs/specification.md](docs/specification.md)** — 機能仕様・データフロー
 - **[docs/ui-design.md](docs/ui-design.md)** — UI 設計・コンポーネント仕様
 - **[docs/implementation-guide.md](docs/implementation-guide.md)** — 依存追加の方針・命名規則・機能追加の手順・ビルドコマンド・言語設定・収益化の概要（依存やファイルの追加前、機能追加時）
@@ -167,11 +166,10 @@ App/
 判断に迷ったときは以下の順で確認してください：
 
 1. `docs/architecture.md` — レイヤー図とデータフローを確認
-2. `docs/file-map.md` — ファイルの依存関係を確認
-3. `docs/specification.md` — 機能仕様・動作定義を確認
-4. `examples/FeatureExample/README.md` — 具体的な実装例を確認
-5. `ExampleFeature/` の既存コード — 実際のパターンを確認
-6. それでも不明な場合は**実装を止めて質問する**（間違った方向に進まない）
+2. `docs/specification.md` — 機能仕様・動作定義を確認
+3. `examples/FeatureExample/README.md` — 具体的な実装例を確認
+4. `ExampleFeature/` の既存コード — 実際のパターンを確認
+5. それでも不明な場合は**実装を止めて質問する**（間違った方向に進まない）
 
 ---
 
