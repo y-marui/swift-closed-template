@@ -1,5 +1,5 @@
 ---
-description: "ローカル LLM に docs/architecture.md と docs/file-map.md の更新案を作らせるためのプロンプト集。ローカル LLM は読み取り専用で使い、主担当 AI が実ファイルと照合して確認済みの案だけを保存する。docs の更新案を作らせるときに読む"
+description: "ローカル LLM に docs/architecture.md の更新案を作らせるためのプロンプト集。ローカル LLM は読み取り専用で使い、主担当 AI が実ファイルと照合して確認済みの案だけを保存する。docs の更新案を作らせるときに読む"
 ---
 
 # Docs Maintenance
@@ -52,38 +52,6 @@ description: "ローカル LLM に docs/architecture.md と docs/file-map.md の
 
 注意：
 - Overview は3行以内に収める
-- ファイルレベルの詳細は記載しない（file-map.md に委譲）
 - 全依存を網羅せず、主要なもののみ列挙する
-- 更新案には根拠となるファイルパス・該当箇所・不確実な点を含める
-```
-
----
-
-## Updating docs/file-map.md
-
-```
-このプロジェクトの docs/file-map.md の更新案を作ってください。
-
-手順：
-1. 最近変更または参照したファイルを特定する
-2. 既存の docs/file-map.md を読む（存在する場合）
-3. 以下のフォーマットで更新案を、根拠となるファイルパスとともに出力する（未探索ファイルは追加しない）：
-
----
-# File Map
-
-_最終更新: YYYY-MM-DD_
-
-## [モジュール / 機能名]
-| ファイル | 役割 | 主な依存先 |
-|---|---|---|
-| `Packages/Core/Sources/Core/Features/FeatureName/FeatureNameView.swift` | SwiftUI View | `FeatureNameViewModel` |
-| `Packages/Core/Sources/Core/Features/FeatureName/FeatureNameViewModel.swift` | ViewModel（@MainActor @Observable） | `FeatureNameUseCase` |
----
-
-注意：
-- 全ファイルを網羅しなくてよい（参照・編集したファイルのみ追記）
-- 未探索ファイルは記載しない（不正確な記述を避ける）
-- 更新のたびに「最終更新」日付を今日の日付に更新する
 - 更新案には根拠となるファイルパス・該当箇所・不確実な点を含める
 ```
